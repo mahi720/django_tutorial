@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {% block title %} update page {% endblock %}
+ {% block content %}
+
+<div class="container py-5">
+  <form
+    action="{% url 'edit_view' id=note.id %}"
+    method="post"
+    class="container mx-auto card p-4"
+  >
+
+  {% include 'components/showMessage.html' %}
+
+  {% csrf_token %}
+    <!-- this is middleware for use submit form -->
+    <div class="mb-3">
+      <label for="title">Note Title</label>
+      <input
+        name="title"
+        type="text"
+        id="title"
+        class="form-control"
+        placeholder="Enter Note title"
+        value="{{ note.title }}"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="desc">Note Description</label>
+      <textarea
+        name="description"
+        rows="5"
+        id="desc"
+        class="form-control" placeholder="Enter Note description"
+      >{{note.description}}</textarea>
+    </div>
+    <div class="mb-3">
+        <input type="checkbox" name="published" 
+        
+        {% if note.isPublish %} 
+        checked 
+        {% else %}
+        {% endif %}
+
+        id="published"> <label for="published">Status</label>
+      <button style="width: 100%" class="btn btn-primary">
+        Add Note <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
